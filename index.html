@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown Live Preview — GitHub README Editor</title>
+  <meta name="description" content="Markdown Live Preview is an offline-ready GitHub README editor with live preview, templates, and GitHub project tools." />
+  <meta name="theme-color" content="#0d1117" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Markdown Live Preview — GitHub README Editor" />
+  <meta property="og:description" content="Write, preview, and prepare GitHub README files with a live Markdown editor." />
+  <meta property="og:url" content="https://USERNAME.github.io/markdown-live-preview/" />
+  <meta property="og:image" content="https://USERNAME.github.io/markdown-live-preview/assets/preview-dark.png" />
+  <meta property="og:image:alt" content="Markdown Live Preview editor screenshot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Markdown Live Preview — GitHub README Editor" />
+  <meta name="twitter:description" content="Write, preview, and prepare GitHub README files with a live Markdown editor." />
+  <meta name="twitter:image" content="https://USERNAME.github.io/markdown-live-preview/assets/preview-dark.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link id="github-theme-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.8.1/github-markdown-dark.min.css" />
+  <link id="hljs-theme-css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-badge">MD</span>
+      <h1>README.md <span>Live Preview</span></h1>
+    </div>
+
+    <div class="header-controls">
+      <div class="view-switcher" role="group" aria-label="Ko'rinish rejimi">
+        <button type="button" data-view="split" aria-pressed="true">Split</button>
+        <button type="button" data-view="editor" aria-pressed="false">Editor</button>
+        <button type="button" data-view="preview" aria-pressed="false">Preview</button>
+      </div>
+      <button id="btn-zen" class="btn btn-secondary" type="button" title="Zen rejimi (F11 yoki Ctrl+Shift+F)">Zen</button>
+      <button id="btn-open" class="btn btn-secondary" type="button">Ochish (.md)</button>
+      <input id="file-input" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
+      <div class="dropdown">
+        <button id="btn-template-menu" class="btn btn-secondary" type="button" aria-haspopup="true" aria-expanded="false">Shablonlar ▾</button>
+        <div id="template-dropdown" class="dropdown-menu" hidden>
+          <button type="button" data-template="standard">🚀 Standart loyiha</button>
+          <button type="button" data-template="bot">🤖 Telegram Bot / API</button>
+          <button type="button" data-template="profile">👤 GitHub Profil README</button>
+          <button type="button" data-template="library">📦 Kutubxona / Paket</button>
+          <button type="button" data-template="minimal">📄 Minimalistik</button>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button id="btn-repo-kit" class="btn btn-secondary" type="button" aria-haspopup="true" aria-expanded="false">Repo Kit ▾</button>
+        <div id="repo-kit-menu" class="dropdown-menu" hidden>
+          <button type="button" data-repo-tool="mit">📜 MIT License Generator</button>
+          <button type="button" data-repo-tool="about">🏷️ Repo About &amp; Topics</button>
+        </div>
+      </div>
+      <button id="btn-copy" class="btn btn-secondary" type="button">Nusxalash</button>
+      <button id="btn-install" class="btn btn-secondary install-button" type="button" hidden>Install App</button>
+      <div class="dropdown">
+        <button id="btn-export-menu" class="btn btn-secondary" type="button" aria-haspopup="true" aria-expanded="false">Export ▾</button>
+        <div id="export-menu" class="dropdown-menu" hidden>
+          <button type="button" data-export="md">README.md — Markdown</button>
+          <button type="button" data-export="html">README.html — HTML</button>
+          <button type="button" data-export="print">Chop etish / PDF</button>
+        </div>
+      </div>
+      <button id="btn-theme" class="btn btn-icon" type="button" title="Mavzuni o'zgartirish">☀️</button>
+    </div>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Markdown formatlash">
+    <button type="button" data-action="h1" title="Sarlavha 1">H1</button>
+    <button type="button" data-action="h2" title="Sarlavha 2">H2</button>
+    <button type="button" data-action="h3" title="Sarlavha 3">H3</button>
+    <span class="divider"></span>
+    <button type="button" data-action="bold" title="Qalin (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-action="italic" title="Kursiv (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-action="strike" title="Ustidan chizilgan"><s>S</s></button>
+    <span class="divider"></span>
+    <button type="button" data-action="link">Link</button>
+    <button type="button" data-action="image">Rasm</button>
+    <button type="button" data-action="code">Kod</button>
+    <button type="button" data-action="quote">Iqtibos</button>
+    <button type="button" data-action="list">Ro'yxat</button>
+    <div class="toolbar-popover">
+      <button id="btn-table" type="button" aria-expanded="false">Jadval ▾</button>
+      <div id="table-picker" class="popover table-picker" hidden>
+        <strong id="table-size">Jadval o'lchami: 0 × 0</strong>
+        <div id="table-grid" class="table-grid" role="grid" aria-label="Jadval o'lchamini tanlang"></div>
+      </div>
+    </div>
+    <div class="toolbar-popover">
+      <button id="btn-alert" type="button" aria-expanded="false">Alert ▾</button>
+      <div id="alert-menu" class="popover alert-menu" hidden>
+        <button type="button" data-alert="NOTE">ℹ️ Note</button>
+        <button type="button" data-alert="TIP">💡 Tip</button>
+        <button type="button" data-alert="IMPORTANT">❗ Important</button>
+        <button type="button" data-alert="WARNING">⚠️ Warning</button>
+        <button type="button" data-alert="CAUTION">⛔ Caution</button>
+      </div>
+    </div>
+    <button id="btn-badge" type="button">Badge</button>
+    <button id="btn-toc" type="button">TOC</button>
+    <div class="toolbar-popover">
+      <button id="btn-emoji" type="button" aria-expanded="false">Emoji ▾</button>
+      <div id="emoji-picker" class="popover emoji-picker" hidden>
+        <input id="emoji-search" type="search" placeholder="Emoji qidirish..." aria-label="Emoji qidirish" />
+        <div id="emoji-list" class="emoji-list"></div>
+      </div>
+    </div>
+    <span class="divider"></span>
+    <button id="btn-clear" class="danger-text" type="button">Tozalash</button>
+  </div>
+
+  <section class="draftbar" aria-label="Saqlangan hujjatlar">
+    <label for="draft-select">Hujjat:</label>
+    <select id="draft-select">
+      <option value="">Saqlangan hujjatni tanlang</option>
+    </select>
+    <input id="draft-name" type="text" maxlength="80" placeholder="Yangi hujjat nomi" aria-label="Hujjat nomi" />
+    <button id="btn-save-draft" class="btn btn-secondary" type="button">Saqlash</button>
+    <button id="btn-rename-draft" class="btn btn-secondary" type="button">Nomini o'zgartirish</button>
+    <button id="btn-delete-draft" class="btn btn-secondary danger-text" type="button">O'chirish</button>
+    <span id="status-message" role="status" aria-live="polite"></span>
+  </section>
+
+  <main id="workspace" class="workspace" data-view="split">
+    <section class="pane editor-pane">
+      <div class="pane-header">
+        <span>MARKDOWN KIRITISH</span>
+        <div class="pane-actions">
+          <span id="word-count">0 so'z | 0 belgi</span>
+          <button id="btn-search-toggle" class="subtle-button" type="button" title="Qidirish (Ctrl+F)">Topish</button>
+        </div>
+      </div>
+      <div id="find-bar" class="find-bar" hidden>
+        <input id="find-input" type="search" placeholder="Topish..." aria-label="Topish" />
+        <span id="find-count">0/0</span>
+        <button id="btn-find-prev" type="button" title="Oldingi natija">↑</button>
+        <button id="btn-find-next" type="button" title="Keyingi natija">↓</button>
+        <input id="replace-input" type="text" placeholder="Almashtirish..." aria-label="Almashtirish" />
+        <button id="btn-replace" type="button">Almashtir</button>
+        <button id="btn-replace-all" type="button">Hammasi</button>
+        <button id="btn-search-close" type="button" aria-label="Qidiruvni yopish">×</button>
+      </div>
+      <div class="editor-wrap">
+        <textarea id="editor" spellcheck="false" placeholder="Bu yerga Markdown kodini yozing..." aria-label="Markdown matni"></textarea>
+        <div id="drop-overlay" class="drop-overlay" hidden>Markdown faylini shu yerga tashlang</div>
+      </div>
+    </section>
+
+    <div id="splitter" class="splitter" role="separator" aria-label="Panellar kengligini o'zgartirish" aria-orientation="vertical" tabindex="0"></div>
+
+    <section class="pane preview-pane">
+      <div class="pane-header">
+        <span>GITHUB KO'RINISHI (PREVIEW)</span>
+        <label class="sync-toggle">
+          <input type="checkbox" id="sync-scroll" checked />
+          Sinxron skroll
+        </label>
+      </div>
+      <div id="preview-wrapper" class="preview-wrapper">
+        <article id="preview" class="markdown-body"></article>
+      </div>
+    </section>
+  </main>
+
+  <button id="btn-exit-zen" class="exit-zen" type="button" hidden>Zen rejimidan chiqish (Esc)</button>
+
+  <dialog id="badge-modal" class="modal">
+    <form id="badge-form" method="dialog">
+      <div class="modal-header">
+        <h2>Shields.io Badge yaratish</h2>
+        <button id="btn-badge-close" class="modal-close" type="button" aria-label="Yopish">×</button>
+      </div>
+      <label>Label<input id="badge-label" type="text" value="Build" maxlength="40" required /></label>
+      <label>Message<input id="badge-message" type="text" value="passing" maxlength="60" required /></label>
+      <label>Color
+        <input id="badge-color" type="text" list="badge-colors" value="brightgreen" maxlength="20" />
+        <datalist id="badge-colors">
+          <option value="brightgreen"></option><option value="green"></option><option value="yellow"></option>
+          <option value="orange"></option><option value="red"></option><option value="blue"></option>
+          <option value="lightgrey"></option><option value="success"></option><option value="critical"></option>
+          <option value="2f81f7"></option><option value="a371f7"></option>
+        </datalist>
+      </label>
+      <label>Style
+        <select id="badge-style">
+          <option value="flat">flat</option>
+          <option value="flat-square">flat-square</option>
+          <option value="for-the-badge">for-the-badge</option>
+          <option value="plastic">plastic</option>
+        </select>
+      </label>
+      <div class="badge-preview">
+        <span>Ko'rinishi</span>
+        <img id="badge-preview-image" alt="Badge preview" />
+      </div>
+      <div class="modal-actions">
+        <button id="btn-badge-cancel" class="btn btn-secondary" type="button">Bekor qilish</button>
+        <button class="btn btn-primary" type="submit">Markdown qo'shish</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="mit-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>MIT License Generator</h2>
+        <button id="btn-mit-close" class="modal-close" type="button" aria-label="Yopish">×</button>
+      </div>
+      <div class="modal-fields">
+        <label for="mit-year">Year
+          <input id="mit-year" type="number" min="1900" max="2200" value="2026" />
+        </label>
+        <label for="mit-holder">Copyright Holder / Full Name
+          <input id="mit-holder" type="text" maxlength="120" value="Davronbek Mullojonov" />
+        </label>
+      </div>
+      <label class="license-preview-label" for="mit-preview">License preview</label>
+      <textarea id="mit-preview" class="license-preview" rows="16" readonly></textarea>
+      <div class="modal-actions">
+        <button id="btn-copy-license" class="btn btn-secondary" type="button">Copy License</button>
+        <button id="btn-download-license" class="btn btn-primary" type="button">Download LICENSE</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="about-modal" class="modal modal-wide">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>GitHub About &amp; Topics</h2>
+        <button id="btn-about-close" class="modal-close" type="button" aria-label="Yopish">×</button>
+      </div>
+      <button id="btn-autofill-about" class="btn btn-secondary autofill-button" type="button">Auto-Fill from Current README</button>
+      <div class="description-heading">
+        <label for="repo-description">Repository Description</label>
+        <span id="description-count">0 / 350</span>
+      </div>
+      <div class="description-row">
+        <textarea id="repo-description" rows="3" maxlength="350" placeholder="Qisqa repository tavsifi..."></textarea>
+        <button id="btn-copy-description" class="btn btn-secondary" type="button">Copy</button>
+      </div>
+      <div class="topics-heading">
+        <h3>Suggested GitHub Topics (Tags)</h3>
+        <button id="btn-copy-topics" class="btn btn-secondary" type="button">Copy All Topics</button>
+      </div>
+      <div id="topic-chips" class="topic-chips" aria-live="polite"></div>
+      <div class="topic-add-row">
+        <input id="topic-input" type="text" maxlength="50" placeholder="masalan: markdown-editor" aria-label="Yangi topic" />
+        <button id="btn-add-topic" class="btn btn-secondary" type="button">Add topic</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
